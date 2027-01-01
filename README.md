@@ -1,4 +1,7 @@
 # AquaPack Robotics
+
+[![Deploy to GitHub Pages](https://github.com/ncsurobotics/ncsurobotics.github.io/actions/workflows/gh-pages.yaml/badge.svg?branch=main)](https://github.com/ncsurobotics/ncsurobotics.github.io/actions/workflows/gh-pages.yaml)
+
 This is the AquaPack Robotics website, built with [Eleventy](https://www.11ty.dev/) using the [Eleventy Excellent starter](https://eleventy-excellent.netlify.app/) created by [Lene Saile](https://www.lenesaile.com/).
 
 ## Development
