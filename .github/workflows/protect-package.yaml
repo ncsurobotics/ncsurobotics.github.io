@@ -1,17 +1,30 @@
+# Fails a PR that changes package.json or package-lock.json.
+# This uses pull_request: GitHub blocks pull_request_target on public repositories by default.
 name: Protect package*.json
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [ main ]
+
+permissions: {}
 
 jobs:
   prevent-file-change:
     runs-on: ubuntu-latest
     permissions:
-      pull-requests: read
+      pull-requests: read # list the files of the PR
     steps:
       - name: Prevent file from being modified
-        uses: xalvarez/prevent-file-change-action@v3.0.0
-        with:
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          pattern: .*package.*.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          PATTERN: .*package.*.json
+        run: |
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename')
+          if matched=$(grep -E "$PATTERN" <<<"$files"); then
+            echo "::error::This PR changes files that match $PATTERN:"
+            echo "$matched"
+            exit 1
+          fi
+          echo "No changed file matches $PATTERN."
